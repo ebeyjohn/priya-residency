@@ -15,6 +15,7 @@ A simple, warm, mobile-friendly website for **VKV's Priya Residency** — **4 fu
 - Mobile sticky bottom quick-action bar (`Call` / `WhatsApp` / `Airbnb`)
 
 ## Links
+- **Website**: https://vkvspriyaresidency.in/
 - **Google Maps**: https://maps.app.goo.gl/B9oZzmyttTmBFobH9
 - **Airbnb**: https://www.airbnb.ie/rooms/1573821068222577085
 - **MakeMyTrip**: https://www.makemytrip.com/hotels/vkv_s_priya_residency_kizhakkambalam-details-cochin.html
