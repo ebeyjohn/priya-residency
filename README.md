@@ -10,6 +10,7 @@ A simple, warm, mobile-friendly website for **VKV's Priya Residency** — **4 fu
 - **Daily, Weekly & Monthly Rent** comparison cards with WhatsApp-first CTAs
 - Built-in **WhatsApp Inquiry Builder** (pick Daily / Weekly / Monthly, apartments 1–4, guests dynamically capped up to 20, date & duration for `+91 8606863931`)
 - Filterable **Photo Gallery** with fullscreen lightbox and keyboard navigation
+- **Google Reviews Slider** featuring real 5-star guest reviews (`5.0★ · 56 Google reviews`)
 - Amenities overview, house rules & host details (**Jijo K**)
 - Nearby landmarks including Wonderla, **Euro Tech Maritime Academy**, and Anna Aluminium, plus **Google Maps**, **Airbnb**, **MakeMyTrip**, **Goibibo**, and **Agoda** links
 - Mobile sticky bottom quick-action bar (`WhatsApp` / `Call` / `Book Online`)

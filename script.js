@@ -261,6 +261,123 @@
   });
 
   // -----------------------------------------------------------
+  // Google Maps Reviews Slider
+  // -----------------------------------------------------------
+  const reviewsSlider = document.getElementById("reviewsSlider");
+  const reviewsTrack = document.getElementById("reviewsTrack");
+  const reviewsPrev = document.getElementById("reviewsPrev");
+  const reviewsNext = document.getElementById("reviewsNext");
+  const reviewsDots = document.getElementById("reviewsDots");
+
+  if (reviewsTrack && reviewsDots) {
+    const cards = Array.from(reviewsTrack.querySelectorAll(".review-card"));
+    let activeSlide = 0;
+    let autoTimer = null;
+
+    function getStepSize() {
+      if (!cards.length) return 320;
+      const gap = parseFloat(getComputedStyle(reviewsTrack).gap) || 20;
+      return cards[0].getBoundingClientRect().width + gap;
+    }
+
+    function buildDots() {
+      reviewsDots.innerHTML = cards
+        .map(
+          (_, idx) =>
+            `<button type="button" class="slider-dot${idx === 0 ? " is-active" : ""}" data-slide="${idx}" role="tab" aria-label="Show review ${idx + 1}" aria-selected="${idx === 0}"></button>`
+        )
+        .join("");
+
+      reviewsDots.querySelectorAll(".slider-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          goToSlide(Number(dot.dataset.slide) || 0);
+          restartAuto();
+        });
+      });
+    }
+
+    function updateDots(index) {
+      activeSlide = index;
+      reviewsDots.querySelectorAll(".slider-dot").forEach((dot, idx) => {
+        const isCurrent = idx === index;
+        dot.classList.toggle("is-active", isCurrent);
+        dot.setAttribute("aria-selected", String(isCurrent));
+      });
+    }
+
+    function goToSlide(index) {
+      const targetIdx = (index + cards.length) % cards.length;
+      const maxScroll = Math.max(0, reviewsTrack.scrollWidth - reviewsTrack.clientWidth);
+      const targetLeft = Math.min(targetIdx * getStepSize(), maxScroll);
+      reviewsTrack.scrollTo({ left: targetLeft, behavior: "smooth" });
+      updateDots(targetIdx);
+    }
+
+    function nextSlide() {
+      const maxScroll = Math.max(0, reviewsTrack.scrollWidth - reviewsTrack.clientWidth);
+      if (reviewsTrack.scrollLeft >= maxScroll - 8) {
+        goToSlide(0);
+      } else {
+        goToSlide(activeSlide + 1);
+      }
+    }
+
+    reviewsPrev?.addEventListener("click", () => {
+      goToSlide(activeSlide - 1);
+      restartAuto();
+    });
+
+    reviewsNext?.addEventListener("click", () => {
+      nextSlide();
+      restartAuto();
+    });
+
+    let scrollDebounce = null;
+    reviewsTrack.addEventListener("scroll", () => {
+      clearTimeout(scrollDebounce);
+      scrollDebounce = setTimeout(() => {
+        const step = getStepSize();
+        if (step > 0) {
+          const idx = Math.round(reviewsTrack.scrollLeft / step);
+          updateDots(Math.min(Math.max(idx, 0), cards.length - 1));
+        }
+      }, 90);
+    });
+
+    const prefersReduced =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function startAuto() {
+      if (prefersReduced || cards.length <= 1) return;
+      stopAuto();
+      autoTimer = setInterval(nextSlide, 5500);
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function restartAuto() {
+      stopAuto();
+      startAuto();
+    }
+
+    reviewsSlider?.addEventListener("mouseenter", stopAuto);
+    reviewsSlider?.addEventListener("mouseleave", startAuto);
+    reviewsSlider?.addEventListener("touchstart", stopAuto, { passive: true });
+    reviewsSlider?.addEventListener("touchend", () => {
+      setTimeout(startAuto, 4000);
+    });
+
+    buildDots();
+    startAuto();
+  }
+
+  // -----------------------------------------------------------
   // Scroll Reveal Animations
   // -----------------------------------------------------------
   const reveals = document.querySelectorAll(".reveal");
