@@ -48,8 +48,30 @@
   const durationLabel = document.getElementById("durationLabel");
   const stayDuration = document.getElementById("stayDuration");
   const checkInDate = document.getElementById("checkInDate");
+  const unitCount = document.getElementById("unitCount");
   const guestCount = document.getElementById("guestCount");
   const inquiryForm = document.getElementById("inquiryForm");
+
+  function populateGuestOptions(units) {
+    if (!guestCount) return;
+    const maxGuests = Math.max(1, Number(units) || 1) * 6;
+    const prevValue = parseInt(guestCount.value, 10) || 2;
+    const options = [];
+    for (let i = 1; i <= maxGuests; i++) {
+      options.push(
+        `<option value="${i} ${i === 1 ? "guest" : "guests"}">${i} ${
+          i === 1 ? "guest" : "guests"
+        }</option>`
+      );
+    }
+    guestCount.innerHTML = options.join("");
+    const clamped = Math.min(Math.max(prevValue, 1), maxGuests);
+    guestCount.value = `${clamped} ${clamped === 1 ? "guest" : "guests"}`;
+  }
+
+  unitCount?.addEventListener("change", () => {
+    populateGuestOptions(unitCount.value);
+  });
 
   // Default check-in date to tomorrow
   if (checkInDate) {
@@ -119,6 +141,8 @@
   if (inquiryForm) {
     inquiryForm.addEventListener("submit", (event) => {
       event.preventDefault();
+      const unitsNum = Number(unitCount?.value || 1);
+      const unitsVal = `${unitsNum} × 2BHK apartment${unitsNum > 1 ? "s" : ""}`;
       const dateVal = checkInDate?.value || "flexible dates";
       const guestsVal = guestCount?.value || "2 guests";
       const durVal = stayDuration?.value || "2 nights";
@@ -127,9 +151,10 @@
         `Hi! I'd like to enquire about VKV's Priya Residency, Kizhakkambalam.`,
         ``,
         `• Stay Type: ${selectedStay}`,
+        `• Apartments: ${unitsVal}`,
+        `• Guests: ${guestsVal}`,
         `• Check-in / Move-in: ${dateVal}`,
         `• Duration: ${durVal}`,
-        `• Guests: ${guestsVal}`,
         ``,
         `Could you please share availability and best rate?`,
       ].join("\n");
