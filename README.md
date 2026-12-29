@@ -1,0 +1,18 @@
+# VKV's Priya Residency — Website
+
+A simple, warm, mobile-friendly website for **VKV's Priya Residency**, a fully furnished 2BHK apartment available for daily and monthly rent near Anna Aluminium, Kizhakkambalam, Kochi (just 2.3 km from Wonderla Amusement Park).
+
+## Features
+- Responsive design inspired by Kerala's greenery and warm wooden interiors
+- **Enhanced exterior hero photo** with fresh banana leaves and clean sky
+- **Daily & Monthly Rent** comparison cards
+- Built-in **WhatsApp Inquiry Builder** (pre-fills stay type, date, duration, and guest count for `+91 8606863931`)
+- Filterable **Photo Gallery** with fullscreen lightbox and keyboard navigation
+- Amenities overview, house rules & host details (**Jijo K**)
+- Location map, landmarks, **Copy Address** button, and direct **Google Maps** & **Airbnb** links
+- Mobile sticky bottom quick-action bar (`Call` / `WhatsApp` / `Airbnb`)
+
+## Links
+- **Google Maps**: https://maps.app.goo.gl/B9oZzmyttTmBFobH9
+- **Airbnb**: https://www.airbnb.ie/rooms/1573821068222577085
+- **Phone / WhatsApp**: `+91 8606863931`
