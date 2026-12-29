@@ -17,4 +17,7 @@ A simple, warm, mobile-friendly website for **VKV's Priya Residency** — **4 fu
 ## Links
 - **Google Maps**: https://maps.app.goo.gl/B9oZzmyttTmBFobH9
 - **Airbnb**: https://www.airbnb.ie/rooms/1573821068222577085
+- **MakeMyTrip**: https://www.makemytrip.com/hotels/vkv_s_priya_residency_kizhakkambalam-details-cochin.html
+- **Goibibo**: https://www.goibibo.com/hotels/vkvs-priya-residency-kizhakkambalam-hotel-in-kochi-202606051140111627/
+- **Agoda**: https://www.agoda.com/en-in/vkv-s-priya-residency-2a1/hotel/pallikkara-in.html
 - **Phone / WhatsApp**: `+91 8606863931`

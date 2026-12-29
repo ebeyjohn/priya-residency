@@ -846,9 +846,8 @@ h3 {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.15rem;
-  grid-auto-flow: dense;
 }
 
 .gallery-item {
@@ -863,12 +862,13 @@ h3 {
   box-shadow: var(--shadow-soft);
   cursor: zoom-in;
   text-align: left;
+  grid-column: span 2;
   aspect-ratio: 4 / 3;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.gallery-item.span-2-col {
-  grid-column: span 2;
+.gallery-item.span-3 {
+  grid-column: span 3;
   aspect-ratio: 16 / 10;
 }
 
@@ -880,7 +880,13 @@ h3 {
   aspect-ratio: 4 / 3;
 }
 
-.gallery-grid.is-filtered .gallery-item {
+.gallery-grid.is-filtered {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gallery-grid.is-filtered .gallery-item,
+.gallery-grid.is-filtered .gallery-item.span-3 {
+  grid-column: auto;
   aspect-ratio: 4 / 3;
 }
 
@@ -1410,8 +1416,10 @@ h3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .gallery-item.span-2-col {
-    grid-column: span 2;
+  .gallery-item,
+  .gallery-item.span-3 {
+    grid-column: auto;
+    aspect-ratio: 4 / 3;
   }
 
   .footer-inner {
@@ -1461,11 +1469,14 @@ h3 {
     grid-column: auto;
   }
 
-  .gallery-grid {
+  .gallery-grid,
+  .gallery-grid.is-filtered {
     grid-template-columns: 1fr;
   }
 
-  .gallery-item.span-2-col {
+  .gallery-item,
+  .gallery-item.span-3,
+  .gallery-item.ratio-tall {
     grid-column: auto;
     aspect-ratio: 4 / 3;
   }
