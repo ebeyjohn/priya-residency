@@ -22,7 +22,7 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
   <link
     rel="icon"
     type="image/svg+xml"
@@ -125,26 +125,10 @@
 
           <div class="hero-cta-row">
             <a
-              href="https://www.airbnb.ie/rooms/1573821068222577085?source_impression_id=p3_1798527931_P3E0P0haPRHQ-LaG"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary"
-              id="heroAirbnbBtn"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="3" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-              Book on Airbnb
-            </a>
-
-            <a
               href="https://wa.me/918606863931?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20a%20stay%20at%20VKV%27s%20Priya%20Residency%2C%20Kizhakkambalam."
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-outline"
+              class="btn btn-primary"
               id="heroWhatsappBtn"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -152,25 +136,44 @@
               </svg>
               WhatsApp Us
             </a>
+
+            <a
+              href="tel:+918606863931"
+              class="btn btn-outline"
+              id="heroCallBtn"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              Call Host
+            </a>
           </div>
 
-          <div class="also-book-row" aria-label="Also bookable on">
-            <span>Also on</span>
-            <a
-              href="https://www.makemytrip.com/hotels/vkv_s_priya_residency_kizhakkambalam-details-cochin.html"
-              target="_blank"
-              rel="noopener noreferrer"
-            >MakeMyTrip ↗</a>
-            <a
-              href="https://www.goibibo.com/hotels/vkvs-priya-residency-kizhakkambalam-hotel-in-kochi-202606051140111627/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Goibibo ↗</a>
-            <a
-              href="https://www.agoda.com/en-in/vkv-s-priya-residency-2a1/hotel/pallikkara-in.html"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Agoda ↗</a>
+          <div class="also-book-block" aria-label="Book online via partner platforms">
+            <span class="also-book-label">Or book online</span>
+            <div class="also-book-row">
+              <a
+                href="https://www.airbnb.ie/rooms/1573821068222577085?source_impression_id=p3_1798527931_P3E0P0haPRHQ-LaG"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="heroAirbnbBtn"
+              >Airbnb ↗</a>
+              <a
+                href="https://www.makemytrip.com/hotels/vkv_s_priya_residency_kizhakkambalam-details-cochin.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >MakeMyTrip ↗</a>
+              <a
+                href="https://www.goibibo.com/hotels/vkvs-priya-residency-kizhakkambalam-hotel-in-kochi-202606051140111627/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Goibibo ↗</a>
+              <a
+                href="https://www.agoda.com/en-in/vkv-s-priya-residency-2a1/hotel/pallikkara-in.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Agoda ↗</a>
+            </div>
           </div>
 
           <ul class="hero-highlights" aria-label="Quick property highlights">
@@ -690,14 +693,14 @@
         </div>
         <div>
           <h4>Book &amp; Contact</h4>
-          <a href="tel:+918606863931">Call +91 8606863931</a>
           <a
             href="https://wa.me/918606863931?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20VKV%27s%20Priya%20Residency."
             target="_blank"
             rel="noopener noreferrer"
           >
-            WhatsApp Host
+            WhatsApp Host (Best Rate)
           </a>
+          <a href="tel:+918606863931">Call +91 8606863931</a>
           <a
             href="https://www.airbnb.ie/rooms/1573821068222577085?source_impression_id=p3_1798527931_P3E0P0haPRHQ-LaG"
             target="_blank"
@@ -743,9 +746,6 @@
 
   <!-- Mobile Quick-Action Bottom Bar -->
   <nav class="mobile-bar" aria-label="Quick booking actions">
-    <a href="tel:+918606863931" class="mobile-bar-btn">
-      Call
-    </a>
     <a
       href="https://wa.me/918606863931?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20a%20stay%20at%20VKV%27s%20Priya%20Residency."
       target="_blank"
@@ -754,13 +754,11 @@
     >
       WhatsApp
     </a>
-    <a
-      href="https://www.airbnb.ie/rooms/1573821068222577085?source_impression_id=p3_1798527931_P3E0P0haPRHQ-LaG"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="mobile-bar-btn"
-    >
-      Airbnb
+    <a href="tel:+918606863931" class="mobile-bar-btn">
+      Call
+    </a>
+    <a href="#stays" class="mobile-bar-btn">
+      Book Online
     </a>
   </nav>
 
@@ -781,6 +779,6 @@
   <!-- Toast Feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./script.js"></script>
+  <script src="./script.js?v=3"></script>
 </body>
 </html>

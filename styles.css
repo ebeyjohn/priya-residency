@@ -719,12 +719,83 @@ h3 {
    ============================================================ */
 
 .inquiry-box {
-  background: var(--bg-soft);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: clamp(1.5rem, 3vw, 2.1rem);
+  box-shadow: var(--shadow-soft);
   display: grid;
   gap: 1.35rem;
+}
+
+.also-book-block {
+  margin: -0.95rem 0 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.also-book-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.also-book-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.also-book-row a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.44rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sage);
+  border: 1px solid #c9d8cc;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 0.83rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.also-book-row a:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fbf8f1;
+  transform: translateY(-1px);
+}
+
+.ota-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.ota-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.92rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sage);
+  border: 1px solid #c9d8cc;
+  color: var(--green);
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.ota-pill:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fbf8f1;
+  transform: translateY(-1px);
 }
 
 .inquiry-intro h3 {
