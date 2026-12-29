@@ -852,7 +852,7 @@ h3 {
 
 .pill-switch {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   height: 46px;
   padding: 4px;
   border-radius: var(--radius-sm);
@@ -1124,9 +1124,9 @@ h3 {
 .nearby-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 1.75rem;
+  margin: 0;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
 .nearby-list li {
@@ -1134,11 +1134,23 @@ h3 {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 0.65rem 0.95rem;
+  padding: 0.78rem 1.05rem;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--surface);
   border: 1px solid var(--border);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
+}
+
+.nearby-list a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(33, 68, 49, 0.35);
+  text-underline-offset: 3px;
+}
+
+.nearby-list a:hover {
+  text-decoration-color: var(--green);
 }
 
 .nearby-list strong {
@@ -1150,6 +1162,18 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.map-frame-wrap.map-frame-wide {
+  aspect-ratio: 16 / 7;
+  min-height: 300px;
+}
+
+@media (max-width: 720px) {
+  .map-frame-wrap.map-frame-wide {
+    aspect-ratio: 4 / 3;
+    min-height: 260px;
+  }
 }
 
 .map-frame-wrap {

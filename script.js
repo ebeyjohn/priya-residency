@@ -54,7 +54,7 @@
 
   function populateGuestOptions(units) {
     if (!guestCount) return;
-    const maxGuests = Math.max(1, Number(units) || 1) * 6;
+    const maxGuests = Math.max(1, Number(units) || 1) * 5;
     const prevValue = parseInt(guestCount.value, 10) || 2;
     const options = [];
     for (let i = 1; i <= maxGuests; i++) {
@@ -93,6 +93,15 @@
         "2 months",
         "3–6 months",
         "6+ months",
+      ]
+        .map((opt) => `<option value="${opt}">${opt}</option>`)
+        .join("");
+    } else if (stayType === "Weekly Stay") {
+      durationLabel.textContent = "Weeks";
+      stayDuration.innerHTML = [
+        "1 week",
+        "2 weeks",
+        "3 weeks",
       ]
         .map((opt) => `<option value="${opt}">${opt}</option>`)
         .join("");
@@ -162,30 +171,6 @@
       const waUrl = `https://wa.me/${PHONE_DIGITS}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
       showToast("Opening WhatsApp inquiry…");
-    });
-  }
-
-  // -----------------------------------------------------------
-  // Copy Address button
-  // -----------------------------------------------------------
-  const copyAddressBtn = document.getElementById("copyAddressBtn");
-  if (copyAddressBtn) {
-    copyAddressBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(ADDRESS_TEXT);
-        showToast("Address copied to clipboard");
-      } catch {
-        // Fallback for restricted clipboard contexts
-        const temp = document.createElement("textarea");
-        temp.value = ADDRESS_TEXT;
-        temp.style.position = "fixed";
-        temp.style.opacity = "0";
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-        showToast("Address copied to clipboard");
-      }
     });
   }
 
